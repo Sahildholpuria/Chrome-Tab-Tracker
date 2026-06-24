@@ -1,0 +1,542 @@
+/* ============================================================
+   Tab Time Tracker – Report Page Styles
+   ============================================================ */
+
+:root {
+  --bg: #0d0f14;
+  --bg2: #151820;
+  --bg3: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --accent: #6c63ff;
+  --accent2: #00d4ff;
+  --success: #22d3a0;
+  --danger: #ff5c7a;
+  --warning: #ffb347;
+  --text: #f0f2ff;
+  --text2: #8892a4;
+  --text3: #4a5568;
+  --grad: linear-gradient(135deg, #6c63ff, #00d4ff);
+  --grad2: linear-gradient(135deg, #22d3a0, #00d4ff);
+  --grad3: linear-gradient(135deg, #ffb347, #ff5c7a);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+#report-app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+/* ── Top Bar ─────────────────────────────────────────────── */
+
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  background: linear-gradient(180deg, rgba(108,99,255,0.1) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#logo {
+  width: 44px;
+  height: 44px;
+  background: var(--grad);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 20px rgba(108,99,255,0.3);
+  flex-shrink: 0;
+}
+
+#report-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+#report-subtitle {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 2px;
+}
+
+#topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#day-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#day-selector label {
+  font-size: 13px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+#day-select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  padding: 7px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s;
+}
+
+#day-select:hover, #day-select:focus {
+  border-color: var(--accent);
+}
+
+.action-btn {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 16px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-btn.primary {
+  background: var(--grad);
+  color: white;
+  box-shadow: 0 4px 16px rgba(108,99,255,0.3);
+}
+
+.action-btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(108,99,255,0.45);
+}
+
+.action-btn.secondary {
+  background: var(--bg3);
+  border-color: var(--border);
+  color: var(--text2);
+}
+
+.action-btn.secondary:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--accent2);
+  color: var(--accent2);
+}
+
+/* ── Summary Strip ──────────────────────────────────────── */
+
+#summary-strip {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-box {
+  flex: 1;
+  padding: 20px 24px;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.stat-box:last-child { border-right: none; }
+
+.stat-box:hover { background: var(--bg3); }
+
+.stat-val {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.stat-key {
+  font-size: 11px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+/* ── Main Content ─────────────────────────────────────────── */
+
+#main-content {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Chart Column ─────────────────────────────────────────── */
+
+#chart-column {
+  padding: 24px;
+  border-right: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-badge {
+  font-size: 10px;
+  color: var(--text2);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-weight: 500;
+}
+
+#chart-container {
+  position: relative;
+  height: 240px;
+}
+
+#chart-canvas {
+  width: 100% !important;
+  height: 240px !important;
+}
+
+/* Domain bars */
+#domain-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+  padding-right: 4px;
+}
+
+.domain-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.domain-bar-label {
+  width: 100px;
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.domain-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.domain-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--grad);
+  transition: width 0.6s ease;
+}
+
+.domain-bar-time {
+  width: 50px;
+  font-size: 11px;
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── Table Column ─────────────────────────────────────────── */
+
+#table-column {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+#table-controls {
+  display: flex;
+  gap: 8px;
+}
+
+#table-search {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  padding: 6px 12px;
+  outline: none;
+  transition: all 0.2s;
+  width: 200px;
+}
+
+#table-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(108,99,255,0.15);
+}
+
+#table-sort {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s;
+}
+
+#table-sort:hover { border-color: var(--accent); }
+
+#table-container {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-top: 0;
+  max-height: 500px;
+}
+
+#data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+#data-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+#data-table th {
+  background: var(--bg2);
+  color: var(--text2);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+#data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+#data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#data-table tbody tr:hover td {
+  background: var(--bg3);
+}
+
+.cell-rank {
+  font-weight: 700;
+  color: var(--text2);
+  font-size: 11px;
+}
+
+.cell-tab {
+  max-width: 260px;
+}
+
+.cell-tab-title {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.cell-tab-url {
+  font-size: 10px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+  margin-top: 2px;
+}
+
+.cell-domain {
+  font-size: 11px;
+  color: var(--accent2);
+  white-space: nowrap;
+}
+
+.cell-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cell-pct {
+  font-size: 11px;
+  color: var(--text2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cell-sessions {
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* ── Timeline ─────────────────────────────────────────────── */
+
+#timeline-section {
+  padding: 24px 32px;
+}
+
+#timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.timeline-hour {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timeline-hour-label {
+  font-size: 9px;
+  color: var(--text3);
+  text-align: center;
+  font-weight: 500;
+}
+
+.timeline-hour-block {
+  height: 40px;
+  border-radius: 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.timeline-hour-block:hover {
+  border-color: var(--accent);
+  transform: scaleY(1.1);
+}
+
+.timeline-hour-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--grad);
+  border-radius: 3px 3px 0 0;
+  transition: height 0.5s ease;
+}
+
+/* ── Empty State ──────────────────────────────────────────── */
+
+#report-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  color: var(--text2);
+  padding: 40px;
+}
+
+#report-empty h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+#report-empty p {
+  font-size: 14px;
+  color: var(--text2);
+}
+
+.hidden { display: none !important; }
+
+/* ── Scrollbars ─────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* Fade-in animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stat-box, #main-content, #timeline-section {
+  animation: fadeUp 0.4s ease forwards;
+}

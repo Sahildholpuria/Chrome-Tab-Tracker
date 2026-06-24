@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Tracker – Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f14; --bg2: #151820; --bg3: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+      --accent: #6c63ff; --text: #f0f2ff; --text2: #8892a4; --text3: #4a5568;
+      --grad: linear-gradient(135deg,#6c63ff,#00d4ff);
+      --danger: #ff5c7a;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; min-height:100vh; }
+    #app { max-width:600px; margin:0 auto; padding:32px 24px; }
+    .logo { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
+    .logo-icon { width:40px;height:40px;background:var(--grad);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 20px rgba(108,99,255,0.3); }
+    h1 { font-size:18px;font-weight:700; }
+    .subtitle { font-size:12px;color:var(--text2);margin-top:2px; }
+    .section { background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px; }
+    .section-title { font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px; }
+    .setting-row { display:flex;align-items:center;justify-content:space-between;padding:8px 0; }
+    .setting-label { font-size:13px;font-weight:500; }
+    .setting-desc { font-size:11px;color:var(--text2);margin-top:2px; }
+    input[type=number] { background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:6px 10px;width:80px;outline:none;transition:all 0.2s; }
+    input[type=number]:focus { border-color:var(--accent); }
+    input[type=time] { background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:6px 10px;outline:none;transition:all 0.2s; }
+    input[type=time]:focus { border-color:var(--accent); }
+    .toggle { position:relative;display:inline-block;width:40px;height:22px; }
+    .toggle input { opacity:0;width:0;height:0; }
+    .slider { position:absolute;cursor:pointer;inset:0;background:var(--bg3);border:1px solid var(--border);border-radius:22px;transition:.3s; }
+    .slider:before { content:'';position:absolute;width:16px;height:16px;left:3px;bottom:2px;background:#8892a4;border-radius:50%;transition:.3s; }
+    input:checked + .slider { background:var(--accent);border-color:var(--accent); }
+    input:checked + .slider:before { transform:translateX(18px);background:white; }
+    .btn { height:36px;border-radius:8px;border:1px solid transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;padding:0 16px;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px; }
+    .btn-primary { background:var(--grad);color:white;box-shadow:0 4px 16px rgba(108,99,255,0.3); }
+    .btn-primary:hover { transform:translateY(-1px);box-shadow:0 6px 24px rgba(108,99,255,0.45); }
+    .btn-danger { background:rgba(255,92,122,0.1);border-color:rgba(255,92,122,0.3);color:var(--danger); }
+    .btn-danger:hover { background:rgba(255,92,122,0.2);border-color:var(--danger); }
+    .btn-row { display:flex;gap:8px;margin-top:12px; }
+    #save-status { font-size:12px;color:#22d3a0;margin-left:10px;opacity:0;transition:opacity 0.3s; }
+    #save-status.show { opacity:1; }
+    .danger-zone { border-color:rgba(255,92,122,0.2); }
+    .stat-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px; }
+    .stat-card { background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center; }
+    .stat-num { font-size:22px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .stat-lbl { font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:0.6px;margin-top:3px; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="logo">
+    <div class="logo-icon">⏱</div>
+    <div>
+      <h1>Tab Time Tracker</h1>
+      <div class="subtitle">Settings & Options</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="section">
+    <div class="section-title">📊 Overall Statistics</div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num" id="stat-days">—</div><div class="stat-lbl">Days Tracked</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-tabs">—</div><div class="stat-lbl">Total Tabs</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-domains">—</div><div class="stat-lbl">Unique Domains</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-time">—</div><div class="stat-lbl">Total Hours</div></div>
+    </div>
+  </div>
+
+  <!-- Tracking Settings -->
+  <div class="section">
+    <div class="section-title">⚙️ Tracking Settings</div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Idle Threshold (seconds)</div>
+        <div class="setting-desc">Stop tracking after this many seconds of system idle</div>
+      </div>
+      <input type="number" id="idle-threshold" min="10" max="600" value="60" />
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">EOD Reminder Time</div>
+        <div class="setting-desc">Get a notification to download your report</div>
+      </div>
+      <input type="time" id="eod-time" value="18:00" />
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">EOD Notification</div>
+        <div class="setting-desc">Show reminder notification at EOD</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="eod-notify" checked /><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Skip New Tab Page</div>
+        <div class="setting-desc">Don't track time on the new tab page</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="skip-newtab" checked /><span class="slider"></span></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-save">💾 Save Settings</button>
+      <span id="save-status">✓ Saved!</span>
+    </div>
+  </div>
+
+  <!-- Danger Zone -->
+  <div class="section danger-zone">
+    <div class="section-title" style="color:#ff5c7a">🗑 Data Management</div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Clear Today's Data</div>
+        <div class="setting-desc">Remove all tracking data for today only</div>
+      </div>
+      <button class="btn btn-danger" id="btn-clear-today">Clear Today</button>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Clear All Data</div>
+        <div class="setting-desc">⚠️ Permanently delete all tracked data</div>
+      </div>
+      <button class="btn btn-danger" id="btn-clear-all">Clear All</button>
+    </div>
+  </div>
+</div>
+<script src="options.js"></script>
+</body>
+</html>

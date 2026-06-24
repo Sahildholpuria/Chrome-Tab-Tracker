@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Time Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header id="header">
+      <div id="header-left">
+        <div id="logo-icon">⏱</div>
+        <div id="header-title">
+          <h1>Tab Tracker</h1>
+          <span id="current-date"></span>
+        </div>
+      </div>
+      <div id="header-actions">
+        <button id="btn-report" class="icon-btn" title="Full Report">📊</button>
+        <button id="btn-options" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Date Selector -->
+    <div id="date-bar">
+      <button id="btn-prev-day" class="nav-btn" title="Previous Day">‹</button>
+      <div id="date-display">
+        <span id="date-label">Today</span>
+        <span id="date-value"></span>
+      </div>
+      <button id="btn-next-day" class="nav-btn" title="Next Day">›</button>
+    </div>
+
+    <!-- Summary Bar -->
+    <div id="summary-bar">
+      <div class="summary-card" id="total-time-card">
+        <div class="summary-icon">⏰</div>
+        <div class="summary-info">
+          <span class="summary-value" id="total-time">0h 0m</span>
+          <span class="summary-label">Total Active</span>
+        </div>
+      </div>
+      <div class="summary-card" id="tabs-count-card">
+        <div class="summary-icon">🗂</div>
+        <div class="summary-info">
+          <span class="summary-value" id="tabs-count">0</span>
+          <span class="summary-label">Tabs Visited</span>
+        </div>
+      </div>
+      <div class="summary-card" id="top-site-card">
+        <div class="summary-icon">🏆</div>
+        <div class="summary-info">
+          <span class="summary-value" id="top-site">—</span>
+          <span class="summary-label">Top Site</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Row -->
+    <div id="controls-row">
+      <div id="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search tabs..." />
+      </div>
+      <div id="sort-buttons">
+        <button class="sort-btn active" id="sort-time" data-sort="time">⏱ Time</button>
+        <button class="sort-btn" id="sort-title" data-sort="title">🔤 Name</button>
+        <button class="sort-btn" id="sort-domain" data-sort="domain">🌐 Domain</button>
+      </div>
+    </div>
+
+    <!-- Tab List -->
+    <div id="tab-list-container">
+      <div id="tab-list" role="list">
+        <!-- Dynamically populated -->
+      </div>
+      <div id="empty-state" class="hidden">
+        <div class="empty-icon">🌙</div>
+        <p class="empty-title">No data yet</p>
+        <p class="empty-sub">Start browsing and your time will be tracked here.</p>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <footer id="footer">
+      <button id="btn-download-html" class="footer-btn primary" title="Download HTML Report">
+        <span>⬇</span> Download Report
+      </button>
+      <button id="btn-download-csv" class="footer-btn secondary" title="Download CSV">
+        📄 CSV
+      </button>
+      <button id="btn-clear-day" class="footer-btn danger" title="Clear today's data">
+        🗑
+      </button>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden">
+      <div class="spinner"></div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

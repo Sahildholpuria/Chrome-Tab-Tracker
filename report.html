@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Tracker – Full EOD Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <div id="report-app">
+
+    <!-- Top Bar -->
+    <div id="topbar">
+      <div id="topbar-left">
+        <div id="logo">⏱</div>
+        <div>
+          <h1 id="report-title">Tab Time Tracker</h1>
+          <p id="report-subtitle">Daily Activity Report</p>
+        </div>
+      </div>
+      <div id="topbar-right">
+        <div id="day-selector">
+          <label for="day-select">Select Day:</label>
+          <select id="day-select"></select>
+        </div>
+        <button id="btn-download-html" class="action-btn primary">⬇ Download Report</button>
+        <button id="btn-download-csv" class="action-btn secondary">📄 CSV</button>
+        <button id="btn-download-all" class="action-btn secondary">📦 All Days</button>
+      </div>
+    </div>
+
+    <!-- Summary Strip -->
+    <div id="summary-strip">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-total-time">—</div>
+        <div class="stat-key">Total Active Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-tabs">—</div>
+        <div class="stat-key">Tabs Visited</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-domains">—</div>
+        <div class="stat-key">Unique Domains</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-top-site">—</div>
+        <div class="stat-key">Top Site</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-sessions">—</div>
+        <div class="stat-key">Total Sessions</div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+
+      <!-- Chart Column -->
+      <div id="chart-column">
+        <div class="section-header">
+          <h2>Time Distribution</h2>
+          <span class="section-badge" id="chart-badge">Top 10 sites</span>
+        </div>
+        <div id="chart-container">
+          <canvas id="chart-canvas"></canvas>
+        </div>
+
+        <div class="section-header" style="margin-top: 24px;">
+          <h2>Domain Breakdown</h2>
+        </div>
+        <div id="domain-chart-container">
+          <div id="domain-bars"></div>
+        </div>
+      </div>
+
+      <!-- Table Column -->
+      <div id="table-column">
+        <div class="section-header">
+          <h2>All Tabs</h2>
+          <div id="table-controls">
+            <input type="text" id="table-search" placeholder="🔍 Search..." />
+            <select id="table-sort">
+              <option value="time">Sort: Time ↓</option>
+              <option value="title">Sort: Name</option>
+              <option value="domain">Sort: Domain</option>
+            </select>
+          </div>
+        </div>
+        <div id="table-container">
+          <table id="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tab</th>
+                <th>Domain</th>
+                <th>Time</th>
+                <th>%</th>
+                <th>Opens</th>
+                <th>Sessions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Timeline Section -->
+    <div id="timeline-section">
+      <div class="section-header">
+        <h2>Activity Timeline</h2>
+        <span class="section-badge">Sessions grouped by hour</span>
+      </div>
+      <div id="timeline-grid"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="report-empty" class="hidden">
+      <div style="font-size:64px; margin-bottom:16px;">📭</div>
+      <h2>No data for this day</h2>
+      <p>Start browsing and come back later to see your report.</p>
+    </div>
+
+  </div>
+
+  <script src="report.js"></script>
+</body>
+</html>
